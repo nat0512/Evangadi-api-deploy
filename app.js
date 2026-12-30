@@ -3,7 +3,7 @@ const cors = require("cors");
 const express = require("express");
 const app = express();
 app.use(cors());
-const port = Number(process.env.PORT) || 5500;
+const port = 5500;
 // authentication middleware
 const authMiddleware = require("./middleware/authMiddleware");
 app.get("/", (req, res) => {
@@ -14,7 +14,7 @@ app.use(express.json());
 // user route middleware file
 const userRoute = require("./routes/userRoute");
 // dbconnection
-const dbconnection = require("./db/dbconfig");
+const urlDB = require("./db/dbconfig");
 
 // questions routes middleware file
 const questionRoute = require("./routes/questionRoute");
@@ -25,15 +25,13 @@ app.use("/api/questions", authMiddleware, questionRoute);
 
 async function start() {
   try {
-    const result = await dbconnection.execute("select 'test' ");
-    app.listen(port, "0.0.0.0", () => {
-      console.log(`listening on port ${port}`);
-      console.log(result);
-      console.log("database connection established");
-    });
+    const result = await urlDB.execute("select 'test' ");
+    await app.listen(port);
+    console.log(`listening on port ${port}`);
+    console.log(result);
+    console.log("database connection established");
   } catch (error) {
-    console.error("Startup failed:", error);
-    process.exit(1);
+    console.log(error.message);
   }
 }
 

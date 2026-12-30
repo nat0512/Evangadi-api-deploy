@@ -1,5 +1,5 @@
 // db connection
-const dbconnection = require("../db/dbconfig");
+const urlDB = require("../db/dbconfig");
 const e = require("express");
 const bcrypt = require("bcrypt");
 const {StatusCodes} = require("http-status-codes");
@@ -10,7 +10,7 @@ async function register(req, res) {
     return res.status(StatusCodes.BAD_REQUEST).json({ msg: "Please provide all required fields" });
   }
   try {
-    const [user] = await dbconnection.query(
+    const [user] = await urlDB.query(
       "select username,userid from users where username = ? or email = ?",
       [username, email],
     );
@@ -27,7 +27,7 @@ async function register(req, res) {
     const hashedPassword = await bcrypt.hash(password, salt);
 
     ///
-    await dbconnection.query(
+    await urlDB.query(
       "INSERT INTO users (username, email, password, firstName, lastName) VALUES (?, ?, ?, ?, ?)",
       [username, email, hashedPassword, firstname, lastname],
     );
@@ -46,7 +46,7 @@ async function login(req, res) {
         return res.status(StatusCodes.BAD_REQUEST).json({ msg: "Please provide all required fields" });
     }
     try {
-        const [user] = await dbconnection.query(
+        const [user] = await urlDB.query(
             "select username, userid, password from users where email = ?",
             [email]
         
