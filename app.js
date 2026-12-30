@@ -14,7 +14,7 @@ app.use(express.json());
 // user route middleware file
 const userRoute = require("./routes/userRoute");
 // dbconnection
-const urlDB = require("./db/dbconfig");
+const connection = require("./db/dbconfig");
 
 // questions routes middleware file
 const questionRoute = require("./routes/questionRoute");
@@ -25,7 +25,7 @@ app.use("/api/questions", authMiddleware, questionRoute);
 
 async function start() {
   try {
-    const result = await urlDB.execute("select 'test' ");
+    const result = await connection.execute("select 'test' ");
     await app.listen(port);
     console.log(`listening on port ${port}`);
     console.log(result);

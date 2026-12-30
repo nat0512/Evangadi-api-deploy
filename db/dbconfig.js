@@ -9,18 +9,30 @@ const mysql2 = require("mysql2");
 //   connectionLimit: 10,
 //   allowPublicKeyRetrieval: true,
 // });
+
+
 const urlDB = `mysql://${process.env.MYSQLUSER}:${process.env.MYSQLPASSWORD}@${process.env.MYSQLHOST}:${process.env.MYSQLPORT}/${process.env.MYSQLDATABASE}`;
-const connection = mysql2.createConnection(urlDB)
-module.exports = connection.promise()
- urlDB.execute("SELECT 'test' ", (err, result) => {
+
+const connection = mysql2.createConnection(urlDB);
+
+// Test database connection
+connection.connect((err) => {
   if (err) {
-    console.log(err.message);
+    console.log("Database connection failed:", err.message);
   } else {
-    console.log(result);
+    console.log("Connected to Railway MySQL!");
+
+    connection.execute("SELECT 'test' AS message", (err, result) => {
+      if (err) {
+        console.log(err.message);
+      } else {
+        console.log(result);
+      }
+    });
   }
 });
 
-
+module.exports = connection;
 
 // used to run locally
 // dbconnection.execute("SELECT 'test' ", (err, result) => {
