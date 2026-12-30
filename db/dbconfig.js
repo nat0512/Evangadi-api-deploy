@@ -12,6 +12,14 @@ const mysql2 = require("mysql2");
 const urlDB = `mysql://${process.env.MYSQLUSER}:${process.env.MYSQLPASSWORD}@${process.env.MYSQLHOST}:${process.env.MYSQLPORT}/${process.env.MYSQLDATABASE}`;
 const connection = mysql2.createConnection(urlDB)
 module.exports = connection.promise()
+ urlDB.execute("SELECT 'test' ", (err, result) => {
+  if (err) {
+    console.log(err.message);
+  } else {
+    console.log(result);
+  }
+});
+
 
 
 // used to run locally
