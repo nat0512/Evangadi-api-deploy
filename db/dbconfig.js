@@ -32,7 +32,7 @@ connection.connect((err) => {
   }
 });
 
-module.exports = connection;
+module.exports = connection.promise();;
 
 // used to run locally
 // dbconnection.execute("SELECT 'test' ", (err, result) => {
