@@ -3,7 +3,7 @@ const cors = require("cors");
 const express = require("express");
 const app = express();
 app.use(cors());
-const port = `${process.env.MYSQLPORT}`|| 3306;
+const port = `${process.env.MYSQLPORT}`;
 // authentication middleware
 const authMiddleware = require("./middleware/authMiddleware");
 app.get("/", (req, res) => {
