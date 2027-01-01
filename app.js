@@ -3,7 +3,7 @@ const cors = require("cors");
 const express = require("express");
 const app = express();
 app.use(cors());
-const port = `${process.env.MYSQLPORT}`;
+const port = Number(process.env.PORT) || 5500;
 // authentication middleware
 const authMiddleware = require("./middleware/authMiddleware");
 app.get("/", (req, res) => {
@@ -26,12 +26,14 @@ app.use("/api/questions", authMiddleware, questionRoute);
 async function start() {
   try {
     const [result] = await connection.execute("select 'test' ");
-    await app.listen(port);
-    console.log(`listening on port ${port}`);
+    app.listen(port, "0.0.0.0", () => {
+      console.log(`listening on port ${port}`);
+    });
     console.log(result);
     console.log("database connection established");
   } catch (error) {
-    console.log(error.message);
+    console.error("Startup failed:", error);
+    process.exit(1);
   }
 }
 
