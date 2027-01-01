@@ -2,24 +2,8 @@ require("dotenv").config();
 const cors = require("cors");
 const express = require("express");
 const app = express();
-const allowedOrigins = (process.env.ALLOWED_ORIGINS ||
-  "http://localhost:5173,https://evangadi-front-h8qb.netlify.app")
-  .split(",")
-  .map((origin) => origin.trim());
-
-const corsOptions = {
-  origin: (origin, callback) => {
-    if (!origin || allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    }
-    return callback(new Error("Origin is not allowed by CORS"));
-  },
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-};
-
-app.use(cors(corsOptions));
-app.options(/.*/, cors(corsOptions));
+app.use(cors());
+app.options(/.*/, cors());
 const port = Number(process.env.PORT) || 5500;
 // authentication middleware
 const authMiddleware = require("./middleware/authMiddleware");
